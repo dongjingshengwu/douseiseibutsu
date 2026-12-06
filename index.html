@@ -310,5 +310,71 @@
   document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
   setLang(localStorage.getItem("siteLanguage")||"ja");
   </script>
+  <script>
+  // Free GA4 analytics. No paid dependencies; never block site navigation.
+  (() => {
+    'use strict';
+    const send = (name, params) => {
+      try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (_) {}
+    };
+    const sections = Array.from(document.querySelectorAll('main section, section')).filter(s => s.id || s.classList.contains('intro'));
+    const key = s => s.id || 'pollination-intro';
+    const seen = new Set();
+    let current = null, elapsed = 0, last = performance.now();
+    function flush() {
+      const seconds = Math.floor(elapsed / 1000);
+      if (current && seconds > 0) {
+        send('section_engagement', {section_id: key(current), section_seconds: seconds});
+        elapsed -= seconds * 1000;
+      }
+    }
+    function tick() {
+      const now = performance.now();
+      if (current && !document.hidden) elapsed += Math.min(now - last, 1500);
+      last = now;
+      let next = null, best = 0;
+      if (!document.hidden) {
+        const top = Math.max(0, document.querySelector('.header')?.getBoundingClientRect().bottom || 0);
+        for (const s of sections) {
+          const r = s.getBoundingClientRect();
+          const visible = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, top));
+          if (visible > best && visible >= Math.min(100, (innerHeight-top)*0.25)) { best = visible; next = s; }
+        }
+      }
+      if (next !== current) { flush(); elapsed = 0; current = next; }
+      if (current && !seen.has(current)) {
+        seen.add(current); send('section_view', {section_id: key(current)});
+      }
+      if (elapsed >= 15000) flush();
+    }
+    setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { flush(); current = null; elapsed = 0; } last = performance.now(); });
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const section = a.closest('section');
+      const section_id = section ? key(section) : 'navigation';
+      if (/^(mailto:|tel:)/i.test(href)) {
+        send('contact_click', {section_id, contact_method: href.startsWith('mailto:') ? 'email' : 'phone'});
+      } else if (href.startsWith('#') && /^#[a-z0-9-]+$/i.test(href)) {
+        send('section_link_click', {section_id, target_section: href.slice(1)});
+      } else if (/^assets\/[a-z0-9_.-]+\.mp4$/i.test(href)) {
+        send('video_link_click', {section_id, video_id: href.split('/').pop()});
+      }
+    });
+    document.querySelectorAll('video').forEach((v, i) => {
+      const s = v.closest('section');
+      const source = v.querySelector('source')?.getAttribute('src') || v.getAttribute('src') || '';
+      const video_id = /^assets\/[a-z0-9_.-]+\.mp4$/i.test(source) ? source.split('/').pop() : 'video-' + (i+1);
+      const params = {section_id: s ? key(s) : 'other', video_id};
+      let started = false;
+      v.addEventListener('playing', () => { if (!started) { started = true; send('site_video_start', params); } });
+      v.addEventListener('ended', () => { send('site_video_complete', params); started = false; });
+    });
+    tick();
+  })();
+  </script>
 </body>
 </html>
