@@ -31,6 +31,7 @@
 
     .knowledge{background:var(--pale)}.knowledge-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:34px;align-items:center;margin-top:34px}.knowledge-player{min-width:0}.knowledge-player video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#112c2b;border-radius:14px;box-shadow:var(--shadow)}.knowledge-episode{display:inline-block;color:var(--green2);font-size:.95rem;font-weight:900;letter-spacing:.08em}.knowledge-info h3{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.4;margin:12px 0}.knowledge-info p{color:var(--muted);margin:14px 0}.knowledge-meta{font-size:.95rem}.knowledge-link{text-decoration:underline;text-underline-offset:4px;color:var(--green);font-weight:700}.knowledge-player p{margin:12px 0 0;font-size:.95rem;color:var(--muted)}@media(max-width:900px){.knowledge-grid{grid-template-columns:1fr;gap:24px}}
 #grafting-queen,#bee-development{scroll-margin-top:110px}
+    .inquiry-actions{display:grid;gap:12px;max-width:340px}.inquiry-actions p,.inquiry-panel p{margin:0;color:#dce8e2;font-size:.95rem}.inquiry-actions [hidden],.inquiry-panel[hidden]{display:none!important}.inquiry-email{background:transparent;color:#fff;border:1px solid #dce8e2}.inquiry-panel{margin-top:28px}.inquiry-panel iframe{display:block;width:100%;height:1000px;border:0;border-radius:12px;background:#fff}@media(max-width:700px){.inquiry-actions{max-width:none}.inquiry-actions .btn{width:100%;min-width:0}.inquiry-panel iframe{height:1100px}}
 </style>
 </head>
 <body>
@@ -261,7 +262,7 @@
       <article class="card"><span class="card-no">02</span><h3 data-i18n="card2Title">放蜂と期間管理</h3><p data-i18n="card2Text">西洋ミツバチとクロマルハナバチを活用し、期間中の蜂群を継続管理します。</p></article>
       <article class="card"><span class="card-no">03</span><h3 data-i18n="card3Title">確認・回収・再利用</h3><p data-i18n="card3Text">受粉状況を確認し、終了後は蜂群を回収して価値を維持し、次の利用につなげます。</p></article>
     </div></div></section>
-    <section class="consult" id="contact"><div class="wrap consult-in"><div><p class="eyebrow">Consultation</p><h2 class="title" data-i18n="consultTitle">作物名・栽培面積・開花予定時期をお聞かせください。</h2><p class="lead" data-i18n="consultText">条件を確認し、適した受粉方法と個別見積りをご案内します。</p></div><a class="btn" href="mailto:dongjingshengwu@gmail.com" data-i18n="consultButton">メールで相談する</a></div></section>
+    <section class="consult" id="contact"><div class="wrap consult-in"><div><p class="eyebrow">Consultation</p><h2 class="title" data-i18n="consultTitle">作物名・栽培面積・開花予定時期をお聞かせください。</h2><p class="lead" data-i18n="consultText">条件を確認し、適した受粉方法と個別見積りをご案内します。</p></div><div class="inquiry-actions"><a id="inquiry-open" class="btn" hidden target="_blank" rel="noopener noreferrer" data-i18n="inquiryOpen">お問い合わせフォーム</a><p id="inquiry-note" hidden data-i18n="inquiryNote">フォームは日本語・英語でご利用いただけます。送信後、受付確認メールが届きます。</p><a class="btn inquiry-email" href="mailto:dongjingshengwu@gmail.com" data-i18n="consultButton">メールで相談する</a></div></div><div id="inquiry-panel" class="wrap inquiry-panel" hidden><p data-i18n="inquiryPrivacy">入力いただいた情報は、お問い合わせへの回答・対応管理に使用します。フォームはGoogle Formsを利用します。機密情報は入力しないでください。</p><iframe id="inquiry-frame" title="お問い合わせ / Inquiry" loading="lazy" referrerpolicy="no-referrer"></iframe></div></section>
     <section class="company" id="company"><div class="wrap company-grid"><div class="company-info"><p class="eyebrow">Company</p><h2 data-i18n="companyTitle">会社案内</h2><dl><dt data-i18n="labelCompany">会社名</dt><dd data-i18n="companyName">動靜生物合同会社</dd><dt data-i18n="labelAddress">所在地</dt><dd>〒295-0004 千葉県南房総市千倉町瀬戸1263-5</dd><dt data-i18n="labelPhone">電話</dt><dd><a href="tel:0470295868">0470-29-5868</a></dd><dt>FAX</dt><dd>0470-29-5355</dd><dt data-i18n="labelEmail">メール</dt><dd><a href="mailto:dongjingshengwu@gmail.com">dongjingshengwu@gmail.com</a></dd><dt data-i18n="labelHours">営業時間</dt><dd data-i18n="hours">平日 9:30–16:00</dd></dl><a class="btn map-btn" href="https://www.google.com/maps/dir/?api=1&destination=%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%97%E6%88%BF%E7%B7%8F%E5%B8%82%E5%8D%83%E5%80%89%E7%94%BA%E7%80%AC%E6%88%B81263-5" target="_blank" rel="noopener" data-i18n="route">Googleマップで経路を見る</a></div><iframe class="map" id="access" title="動靜生物合同会社の所在地" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%97%E6%88%BF%E7%B7%8F%E5%B8%82%E5%8D%83%E5%80%89%E7%94%BA%E7%80%AC%E6%88%B81263-5&output=embed"></iframe></div></section>
   </main>
   <footer class="footer"><div class="wrap"><div><strong data-i18n="companyName">動靜生物合同会社</strong><br><small data-i18n="footerLine">千葉県南房総市｜受粉技術・養蜂</small></div><small><a href="privacy.html" style="text-decoration:underline">アクセス解析について</a>　© 2026 Dousei Biological LLC.</small></div></footer>
@@ -305,6 +306,7 @@
   Object.assign(copy.en, {foodTitle: "What honey bees eat", foodDescription: "Learn about nectar, pollen and other foods honey bees eat.", foodMeta: "Currently available in Japanese"});
   Object.assign(copy.ko, {foodTitle: "꿀벌의 먹이", foodDescription: "꽃꿀과 꽃가루 등 꿀벌의 먹이를 소개합니다.", foodMeta: "현재 일본어 영상 제공"});
 
+  for (const [lang, values] of Object.entries({"ja":{"inquiryOpen":"お問い合わせフォームを開く","inquiryNote":"日本語・英語対応。送信後、受付確認メールが届きます（迷惑メールフォルダもご確認ください）。","inquiryPrivacy":"入力情報はお問い合わせへの回答・対応管理に使用します。フォームはGoogle Formsを利用します。機密情報は入力しないでください。"},"zh-TW":{"inquiryOpen":"開啟線上諮詢表單","inquiryNote":"表單支援日文與英文。送出後將寄發確認郵件（請亦查看垃圾郵件）。","inquiryPrivacy":"您提供的資料僅用於回覆及管理諮詢。表單使用 Google Forms，請勿填寫機密資料。"},"en":{"inquiryOpen":"Open inquiry form","inquiryNote":"The form is available in Japanese and English. A confirmation email is sent after submission; please also check your spam folder.","inquiryPrivacy":"Your information is used to respond to and manage inquiries. The form uses Google Forms. Please do not include confidential information."},"ko":{"inquiryOpen":"온라인 문의 양식 열기","inquiryNote":"양식은 일본어와 영어로 제공됩니다. 제출 후 접수 확인 이메일이 발송됩니다. 스팸 메일함도 확인해 주세요.","inquiryPrivacy":"입력 정보는 문의 답변 및 대응 관리에 사용됩니다. Google Forms를 이용하며 기밀 정보는 입력하지 마세요."}})) Object.assign(copy[lang], values);
   function setLang(lang){const d=copy[lang]||copy.ja;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.dataset.i18n];if(v!==undefined)el.innerHTML=v});document.querySelectorAll(".lang").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));localStorage.setItem("siteLanguage",lang)}
   document.querySelectorAll(".lang").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
   document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
@@ -374,6 +376,28 @@
       v.addEventListener('ended', () => { send('site_video_complete', params); started = false; });
     });
     tick();
+  })();
+  </script>
+  <script src="contact-form-config.js"></script>
+  <script>
+  (() => {
+    // Do not show a non-functional form. Keep email available until the
+    // company has configured and tested the public responder URL.
+    const raw = window.DOUSEI_CONTACT_FORM_URL;
+    if (!raw) return;
+    let url;
+    try { url = new URL(raw); } catch (_) { return; }
+    if (url.origin !== 'https://docs.google.com' || !/^\/forms\/d\/e\/[A-Za-z0-9_-]+\/viewform$/.test(url.pathname)) return;
+    url.search = ''; url.hash = '';
+    const link = document.getElementById('inquiry-open');
+    const panel = document.getElementById('inquiry-panel');
+    const frame = document.getElementById('inquiry-frame');
+    link.href = url.href;
+    link.hidden = false;
+    document.getElementById('inquiry-note').hidden = false;
+    panel.hidden = false;
+    url.searchParams.set('embedded', 'true');
+    frame.src = url.href;
   })();
   </script>
 </body>
