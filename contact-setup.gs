@@ -42,6 +42,7 @@ function setupContactForm() {
     '蜂群貸出 / 蜂群租賃 / Colony rental / 봉군 대여',
     '受粉支援 / 授粉支援 / Pollination support / 수분 지원',
     'マメコバチ / 壁蜂 / Mason bees / 가위벌',
+    'クロマルハナバチ / 熊蜂 / Bumblebees / 뒤영벌',
     '蜂蜜・蜂産品 / 蜂蜜及蜂產品 / Honey and bee products / 벌꿀·양봉산물',
     '養蜂資材 / 養蜂資材 / Beekeeping equipment / 양봉 자재',
     '養蜂体験 / 養蜂體驗 / Beekeeping experience / 양봉 체험',
@@ -74,6 +75,16 @@ function setupContactForm() {
     log.appendRow(['日時','受付ID','会社通知','自動返信','相談分類','お名前','対応状況','次回連絡日','備考']);
     log.setFrozenRows(1);
     log.getRange('G2:G').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['未対応','対応中','回答済','完了'],true).setAllowInvalid(false).build());
+  }
+  let summary = sheet.getSheetByName('集計');
+  if (!summary) {
+    summary = sheet.insertSheet('集計');
+    summary.getRange('A1').setValue('お問い合わせ分類別集計');
+    summary.getRange('A2').setFormula("=QUERY('送信状況'!A1:G,\"select E,count(E) where E is not null group by E label E '相談分類',count(E) '件数'\",1)");
+    summary.getRange('D1:E5').setValues([['対応状況','件数'],['未対応',''],['対応中',''],['回答済',''],['完了','']]);
+    summary.getRange('E2:E5').setFormulas(['未対応','対応中','回答済','完了'].map(v => ["=COUNTIF('送信状況'!G2:G,\"" + v + "\")"]));
+    summary.setFrozenRows(1);
+    summary.setColumnWidth(1,380);
   }
   if (!form.getDestinationId()) form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
   if (form.getDestinationId() !== sheet.getId()) throw new Error('Existing response destination does not match the private sheet. Check before continuing.');
@@ -133,9 +144,11 @@ function handleContactSubmit(e) {
         'English':['Enquiry received','Thank you for contacting us. Your enquiry has been recorded. We will contact you after reviewing it.\nReference: '],
         '한국어':['문의 접수 안내','문의해 주셔서 감사합니다. 문의가 접수되었습니다. 내용을 확인한 후 다시 연락드리겠습니다.\n접수 번호: ']
       };
-      const m = messages[answers[F.language]] || messages['日本語'];
+      const lang = answers[F.language];
+      const m = messages[lang] || messages['日本語'];
+      const disclaimer = {'日本語':'本メールは自動送信による受付確認であり、ご注文・お見積りの確定ではありません。','繁體中文':'本郵件為自動受理確認，並非訂單或報價確認。','English':'This automatic receipt is not an order or quotation confirmation.','한국어':'본 메일은 자동 접수 확인이며 주문이나 견적 확정이 아닙니다.'}[lang] || '本メールは自動送信による受付確認です。';
       try {
-        MailApp.sendEmail({to:email,subject:'【'+COMPANY_NAME+'】'+m[0],body:m[1]+ref+'\n\n'+COMPANY_NAME+'\n'+SITE+'\n'+COMPANY_EMAIL,name:COMPANY_NAME,replyTo:COMPANY_EMAIL});
+        MailApp.sendEmail({to:email,subject:'【'+COMPANY_NAME+'】'+m[0],body:m[1]+ref+'\n\n'+disclaimer+'\n\n'+COMPANY_NAME+'\n'+SITE+'\n'+COMPANY_EMAIL,name:COMPANY_NAME,replyTo:COMPANY_EMAIL});
         replyStatus = 'sent';
       } catch (err) { replyStatus = 'error'; console.error(String(err)); }
     } else { replyStatus = 'invalid email or rate/quota limit'; }
